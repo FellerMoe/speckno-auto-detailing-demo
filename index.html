@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI intake assistant and lightweight CRM demo for local automotive detailing businesses."
+    />
+    <title>Speckno Demo | Reading PA Auto Detailers</title>
+    <link rel="preconnect" href="https://images.pexels.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Speckno demo home">
+        <span class="brand-mark">Sp</span>
+        <span>
+          <strong>Speckno</strong>
+          <small>Demo for Reading-area detailers</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#intake" data-i18n="navIntake">Intake</a>
+        <a href="#dashboard" data-i18n="navDashboard">Dashboard</a>
+        <a href="#pitch" data-i18n="navPitch">Pitch</a>
+      </nav>
+      <div class="lang-toggle" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="es">ES</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-product" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">Fictional shop demo</p>
+          <h1 id="hero-title" data-i18n="heroTitle">Speckno for Auto Detailers</h1>
+          <p class="hero-lede" data-i18n="heroLead">
+            Capture quote-ready leads from your website, missed calls, and social links, then turn
+            them into organized jobs before another customer slips away.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#intake" data-i18n="startQuote">Try customer intake</a>
+            <a class="button secondary" href="#dashboard" data-i18n="viewOwner">View owner dashboard</a>
+          </div>
+          <div class="trust-strip" aria-label="Demo capabilities">
+            <span data-i18n="trustPhotos">Photo-ready quotes</span>
+            <span data-i18n="trustStorage">Local demo storage only</span>
+            <span data-i18n="trustBilingual">English / Spanish</span>
+          </div>
+        </div>
+        <div class="value-panel" aria-label="Live demo snapshot">
+          <div class="photo-band" role="img" aria-label="Glossy clean vehicle after detailing">
+            <div class="visual-topline">
+              <span>Speckno intake</span>
+              <strong>Quote-ready lead</strong>
+            </div>
+            <div class="visual-job">
+              <div class="visual-job-head">
+                <span class="visual-dot"></span>
+                <strong>Ceramic coating inquiry</strong>
+              </div>
+              <div class="visual-job-line">
+                <span>2023 Ford Transit</span>
+                <strong>$1.4k-$1.9k</strong>
+              </div>
+              <div class="visual-job-line">
+                <span>Photos attached</span>
+                <strong>4</strong>
+              </div>
+              <div class="visual-tags">
+                <span>High value</span>
+                <span>Fleet</span>
+                <span>Mobile</span>
+              </div>
+            </div>
+          </div>
+          <div class="snapshot-grid">
+            <div>
+              <span class="metric-label" data-i18n="todayLeads">New leads today</span>
+              <strong id="heroLeadCount">0</strong>
+            </div>
+            <div>
+              <span class="metric-label" data-i18n="pipeline">Pipeline</span>
+              <strong id="heroPipeline">$0</strong>
+            </div>
+            <div>
+              <span class="metric-label" data-i18n="mobileJobs">Mobile jobs</span>
+              <strong id="heroMobile">0</strong>
+            </div>
+          </div>
+          <div class="mini-flow">
+            <span data-i18n="flowMissed">Missed call text-back</span>
+            <span data-i18n="flowArrow">→</span>
+            <span data-i18n="flowPhoto">Photo intake</span>
+            <span data-i18n="flowArrow2">→</span>
+            <span data-i18n="flowBooked">Booked detail</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-shell" id="intake" aria-labelledby="intake-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="customerFor">For customers</p>
+          <h2 id="intake-title" data-i18n="intakeTitle">Need a detail?</h2>
+          <p data-i18n="intakeSub">
+            Answer a few questions, add vehicle photos, and get a demo estimate range. Nothing is
+            sent anywhere; this demo saves requests in this browser only.
+          </p>
+        </div>
+
+        <div class="intake-layout">
+          <form class="intake-form" id="intakeForm">
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="step">1</span>
+                <h3 data-i18n="vehicleType">Vehicle type</h3>
+              </div>
+              <div class="choice-grid" id="vehicleChoices"></div>
+              <div class="vehicle-detail-row">
+                <label class="field">
+                  <span data-i18n="vehicleYear">Year</span>
+                  <input id="vehicleYear" type="text" inputmode="numeric" maxlength="4" placeholder="2021" />
+                </label>
+                <label class="field">
+                  <span data-i18n="vehicleMake">Make</span>
+                  <input id="vehicleMake" type="text" placeholder="Toyota" />
+                </label>
+                <label class="field">
+                  <span data-i18n="vehicleModel">Model</span>
+                  <input id="vehicleModel" type="text" placeholder="RAV4" />
+                </label>
+                <label class="field fleet-count hidden" id="fleetCountField">
+                  <span data-i18n="fleetCount">Fleet vehicles</span>
+                  <input id="fleetCount" type="number" min="1" max="50" value="3" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="step">2</span>
+                <h3 data-i18n="services">Services</h3>
+              </div>
+              <div class="check-grid" id="serviceChoices"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="step">3</span>
+                <h3 data-i18n="conditionTitle">Condition notes</h3>
+              </div>
+              <div class="chip-grid" id="conditionChoices"></div>
+              <label class="field full">
+                <span data-i18n="extraNotes">Extra notes</span>
+                <textarea
+                  id="notes"
+                  rows="4"
+                  data-i18n-placeholder="notesPlaceholder"
+                  placeholder="Example: dog hair in back seat, smoke smell, coffee spill, swirl marks on hood"
+                ></textarea>
+              </label>
+              <div class="recommendations" id="recommendations" aria-live="polite"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="step">4</span>
+                <h3 data-i18n="photosTitle">Before photos</h3>
+              </div>
+              <label class="upload-zone" for="photos">
+                <span class="upload-icon" aria-hidden="true">+</span>
+                <strong data-i18n="uploadStrong">Upload vehicle photos</strong>
+                <span data-i18n="uploadSub">Great for quote-ready estimates before scheduling.</span>
+                <input id="photos" type="file" accept="image/*" multiple />
+              </label>
+              <div class="preview-grid" id="photoPreview" aria-live="polite"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="step">5</span>
+                <h3 data-i18n="timingTitle">Timing and location</h3>
+              </div>
+              <div class="segmented" id="urgencyChoices"></div>
+              <div class="segmented service-mode" id="modeChoices"></div>
+              <div class="mobile-fields hidden" id="mobileFields">
+                <label class="field">
+                  <span data-i18n="mobileAddress">Address or neighborhood</span>
+                  <input id="address" type="text" data-i18n-placeholder="addressPlaceholder" placeholder="Example: Wyomissing, PA" />
+                </label>
+                <label class="field">
+                  <span data-i18n="zip">ZIP</span>
+                  <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="19610" />
+                </label>
+                <p class="demo-note" data-i18n="demoNote">
+                  Demo only: address details stay in this browser and are not sent to a server.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-section contact-section">
+              <div class="form-section-head">
+                <span class="step">6</span>
+                <h3 data-i18n="contactTitle">Contact</h3>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span data-i18n="name">Name</span>
+                  <input id="customerName" type="text" required placeholder="Jordan Rivera" />
+                </label>
+                <label class="field">
+                  <span data-i18n="phone">Phone</span>
+                  <input id="phone" type="tel" required placeholder="610-555-0184" />
+                </label>
+              </div>
+              <label class="field full">
+                <span data-i18n="leadSource">How did you find us?</span>
+                <select id="leadSource">
+                  <option value="Website">Website</option>
+                  <option value="Missed call text-back">Missed call text-back</option>
+                  <option value="Instagram / Facebook">Instagram / Facebook</option>
+                  <option value="Google Business Profile">Google Business Profile</option>
+                  <option value="Referral">Referral</option>
+                </select>
+              </label>
+            </div>
+          </form>
+
+          <aside class="estimate-card" aria-labelledby="estimate-title">
+            <div class="sticky-estimate">
+              <p class="eyebrow" data-i18n="estimateLabel">Live estimate</p>
+              <h3 id="estimate-title"><span id="estimateRange">$0 - $0</span></h3>
+              <p class="estimate-copy" data-i18n="estimateCopy">
+                Estimated range only. Final pricing depends on inspection, photo review, and shop
+                availability.
+              </p>
+              <div class="estimate-lines" id="estimateLines"></div>
+              <div class="flag-row" id="leadFlags"></div>
+              <button class="button primary wide" id="submitLead" type="submit" form="intakeForm" data-i18n="submitLead">
+                Save demo request
+              </button>
+              <button class="button ghost wide" id="loadScenario" type="button" data-i18n="loadScenario">
+                Load high-value scenario
+              </button>
+              <p class="privacy-note" data-i18n="privacyNote">
+                This is a static demo. Requests and uploaded photo previews are stored only in
+                localStorage on this device.
+              </p>
+              <div class="success-message" id="successMessage" aria-live="polite"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="owner-zone" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="ownerFor">For business owners</p>
+          <h2 id="dashboard-title" data-i18n="dashboardTitle">Owner dashboard</h2>
+          <p data-i18n="dashboardSub">
+            A practical command center for new leads, photo-ready quotes, booked work, mobile jobs,
+            and revenue pipeline.
+          </p>
+        </div>
+
+        <div class="dashboard-tabs" role="tablist" aria-label="Owner dashboard sections">
+          <button class="tab-button active" type="button" data-tab="overview" data-i18n="tabOverview">Overview</button>
+          <button class="tab-button" type="button" data-tab="leads" data-i18n="tabLeads">Leads</button>
+          <button class="tab-button" type="button" data-tab="operations" data-i18n="tabOperations">Operations</button>
+          <button class="tab-button" type="button" data-tab="growth" data-i18n="tabGrowth">Growth</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="overview">
+          <div class="dashboard-grid" id="dashboardMetrics"></div>
+
+          <div class="ops-grid" aria-label="Owner business tools">
+            <div class="ops-card">
+              <div class="ops-card-head">
+                <h3 data-i18n="ownerChecklist">Today's owner checklist</h3>
+                <span class="status-pill pending" data-i18n="dailyOps">Daily ops</span>
+              </div>
+              <div class="task-list" id="ownerChecklistList"></div>
+            </div>
+            <div class="ops-card">
+              <div class="ops-card-head">
+                <h3 data-i18n="replyAssistant">Quote follow-up assistant</h3>
+                <span class="status-pill new" data-i18n="readyToSend">Ready to send</span>
+              </div>
+              <label class="field compact">
+                <span data-i18n="chooseLead">Choose lead</span>
+                <select id="replyLeadSelect"></select>
+              </label>
+              <textarea id="replyText" rows="5" readonly></textarea>
+            </div>
+            <div class="ops-card">
+              <div class="ops-card-head">
+                <h3 data-i18n="upsellRadar">Add-on opportunity radar</h3>
+                <span class="status-pill" data-i18n="smartFlags">Smart flags</span>
+              </div>
+              <div class="task-list" id="upsellList"></div>
+            </div>
+            <div class="ops-card">
+              <div class="ops-card-head">
+                <h3 data-i18n="monthlySnapshot">Monthly snapshot</h3>
+                <span class="status-pill completed" data-i18n="reporting">Reporting</span>
+              </div>
+              <div class="report-grid" id="monthlySnapshotGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="leads">
+          <div class="lead-board">
+            <div class="board-head">
+              <h3 data-i18n="leadQueue">Lead queue</h3>
+              <div class="board-actions">
+                <button class="icon-button" id="seedData" type="button" title="Restore sample leads">↺</button>
+                <button class="icon-button danger" id="clearLeads" type="button" title="Clear demo leads">×</button>
+              </div>
+            </div>
+            <div class="lead-list" id="leadList"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="operations">
+          <div class="business-tools-grid" aria-label="Detailer operations tools">
+            <div class="tool-card wide-tool">
+              <h3 data-i18n="capacityView">Calendar capacity view</h3>
+              <div id="capacityView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="sourceRoi">Lead source ROI</h3>
+              <div id="sourceRoiView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="maintenanceReminders">Recurring maintenance reminders</h3>
+              <div id="maintenanceRemindersView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="damageChecklist">Damage / condition checklist</h3>
+              <div id="damageChecklistView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="crewChecklist">Crew task checklist</h3>
+              <div id="crewChecklistView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="weatherReschedule">Weather-aware mobile rescheduling</h3>
+              <div id="weatherView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="reviewTracker">Review request tracker</h3>
+              <div id="reviewTrackerView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="profitHelper">Simple profit helper</h3>
+              <div id="profitHelperView"></div>
+            </div>
+            <div class="tool-card">
+              <h3 data-i18n="fleetMode">Fleet account mode</h3>
+              <div id="fleetAccountView"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="growth">
+          <div class="insight-stack">
+            <div class="insight-panel">
+              <h3 data-i18n="photoInbox">Before/after photo inbox</h3>
+              <p data-i18n="photoInboxCopy">
+                Customers attach before photos during intake. Later, the same job record can collect
+                after photos for review requests and portfolio posts.
+              </p>
+              <div class="gallery-strip" id="galleryStrip"></div>
+            </div>
+            <div class="insight-panel">
+              <h3 data-i18n="routePlanner">Mobile route day planner</h3>
+              <p data-i18n="routePlannerCopy">
+                Future upgrade: group mobile jobs by ZIP, service duration, and weather conditions
+                so a crew can plan smarter days around Reading, Wyomissing, Exeter, and Fleetwood.
+              </p>
+              <div class="route-list" id="routeList"></div>
+            </div>
+            <div class="insight-panel">
+              <h3 data-i18n="automationIdeas">Automation ideas</h3>
+              <ul class="feature-list">
+                <li data-i18n="ideaTextback">Missed-call text-back with intake link</li>
+                <li data-i18n="ideaReviews">Google Business review request after completed jobs</li>
+                <li data-i18n="ideaReports">Monthly lead, booking, and estimated revenue report</li>
+                <li data-i18n="ideaPayments">Deposit or payment link later, after the first pilot</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pitch-zone" id="pitch" aria-labelledby="pitch-title">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="sellableSystem">Sellable local system</p>
+          <h2 id="pitch-title" data-i18n="pitchTitle">Built for small detailing shops, not a giant SaaS rollout</h2>
+          <p data-i18n="pitchSub">
+            The pilot can start with the intake assistant and owner dashboard, then expand into SMS,
+            reporting, Google reviews, route planning, and CRM integrations.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Setup</h3>
+            <p class="price">$499</p>
+            <p data-i18n="setupCopy">Brand the intake, add services, seed quote logic, and publish the demo site.</p>
+          </article>
+          <article class="price-card featured">
+            <h3>Maintenance</h3>
+            <p class="price">$149/mo</p>
+            <p data-i18n="maintenanceCopy">Keep services, copy, and dashboard data flows tuned for the shop.</p>
+          </article>
+          <article class="price-card">
+            <h3>SMS + Reports</h3>
+            <p class="price">$249/mo</p>
+            <p data-i18n="smsCopy">Add missed-call follow-up, monthly reporting, and review request automation.</p>
+          </article>
+          <article class="price-card">
+            <h3>Growth Add-on</h3>
+            <p class="price">Custom</p>
+            <p data-i18n="growthCopy">Route optimization, CRM integrations, fleet intake, and paid booking links.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footerDemo">
+        Demo concept for local automotive detailing businesses in the Reading, PA area.
+      </p>
+      <p data-i18n="footerStorage">No backend. No real customer data transmission. localStorage only.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
